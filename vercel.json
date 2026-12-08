@@ -95,6 +95,78 @@
       "destination": "/blog-espace-de-confidentialite-pharmacie.html"
     },
     {
+      "source": "/blog/zones-chaudes-zones-froides-pharmacie",
+      "destination": "/blog-zones-chaudes-zones-froides-pharmacie.html"
+    },
+    {
+      "source": "/blog/hauteur-des-yeux-sectorisation-gammes-pharmacie",
+      "destination": "/blog-hauteur-des-yeux-sectorisation-gammes-pharmacie.html"
+    },
+    {
+      "source": "/blog/entretenir-lineaires-mises-en-avant-pharmacie",
+      "destination": "/blog-entretenir-lineaires-mises-en-avant-pharmacie.html"
+    },
+    {
+      "source": "/blog/bureau-assis-debout-electrique-criteres",
+      "destination": "/blog-bureau-assis-debout-electrique-criteres.html"
+    },
+    {
+      "source": "/blog/renover-magasin-optique-a-qui-confier-quoi",
+      "destination": "/blog-renover-magasin-optique-a-qui-confier-quoi.html"
+    },
+    {
+      "source": "/blog/ambiance-chaleureuse-boulangerie-patisserie",
+      "destination": "/blog-ambiance-chaleureuse-boulangerie-patisserie.html"
+    },
+    {
+      "source": "/blog/ambiance-contemporaine-boucherie-charcuterie",
+      "destination": "/blog-ambiance-contemporaine-boucherie-charcuterie.html"
+    },
+    {
+      "source": "/blog/agencement-boulangerie-patisserie-preparer-projet",
+      "destination": "/blog-agencement-boulangerie-patisserie-preparer-projet.html"
+    },
+    {
+      "source": "/blog/agenceur-boucherie-charcuterie-criteres-de-choix",
+      "destination": "/blog-agenceur-boucherie-charcuterie-criteres-de-choix.html"
+    },
+    {
+      "source": "/blog/lire-plan-agenceur-points-a-verifier",
+      "destination": "/blog-lire-plan-agenceur-points-a-verifier.html"
+    },
+    {
+      "source": "/blog/questions-a-poser-agenceur-avant-de-signer",
+      "destination": "/blog-questions-a-poser-agenceur-avant-de-signer.html"
+    },
+    {
+      "source": "/blog/photos-a-preparer-avant-visite-agenceur",
+      "destination": "/blog-photos-a-preparer-avant-visite-agenceur.html"
+    },
+    {
+      "source": "/blog/cahier-des-charges-agencement-modele",
+      "destination": "/blog-cahier-des-charges-agencement-modele.html"
+    },
+    {
+      "source": "/blog/glossaire-agencement-merchandising",
+      "destination": "/blog-glossaire-agencement-merchandising.html"
+    },
+    {
+      "source": "/blog/idees-recues-agencement-commerce",
+      "destination": "/blog-idees-recues-agencement-commerce.html"
+    },
+    {
+      "source": "/blog/planning-projet-modernisation-commerce",
+      "destination": "/blog-planning-projet-modernisation-commerce.html"
+    },
+    {
+      "source": "/blog/ce-que-je-regarde-en-entrant-dans-une-pharmacie",
+      "destination": "/blog-ce-que-je-regarde-en-entrant-dans-une-pharmacie.html"
+    },
+    {
+      "source": "/blog/visuels-ia-ambiances-inspiration",
+      "destination": "/blog-visuels-ia-ambiances-inspiration.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
