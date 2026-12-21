@@ -383,6 +383,13 @@ img.ph-circle{ object-fit:cover; }
   transform:rotateY(180deg); justify-content:center; font-size:0.8rem; line-height:1.5; overflow-y:auto;
 }
 .flip-card-back p{ color:rgba(255,255,255,0.85); margin:0; }
+.flip-card-back{ justify-content:flex-start; }
+.flip-card-back > :first-child{ margin-top:auto; }
+.flip-card-back > :last-child{ margin-bottom:auto; }
+@media (max-width:640px){
+  .domains-grid{ grid-template-columns:1fr !important; }
+  .domains-grid .flip-card{ height:190px; }
+}
 
 
 /* --- Photo hero --- */

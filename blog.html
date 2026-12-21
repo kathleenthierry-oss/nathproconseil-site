@@ -131,6 +131,13 @@ header.site.mobile-nav-open .nav-toggle span:nth-child(3){ transform:translateY(
 }
 
 /* ===================== LISTE ARTICLES ===================== */
+.topic-bar{ display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem; margin:0.4rem 0 0; }
+.topic-btn{ font-family:var(--font-body); font-size:0.78rem; font-weight:600; letter-spacing:0.02em; padding:0.5rem 1rem; border-radius:999px; border:1px solid var(--color-border); background:var(--color-bg-card); color:var(--color-text); cursor:pointer; transition:0.2s; white-space:nowrap; }
+.topic-btn span{ color:var(--color-text-muted); font-weight:400; margin-left:0.15rem; }
+.topic-btn:hover{ border-color:var(--color-gold); }
+.topic-btn.active{ background:var(--color-navy); border-color:var(--color-navy); color:#fff; }
+.topic-btn.active span{ color:var(--color-gold-soft); }
+.article-card.is-hidden{ display:none; }
 .article-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,380px)); justify-content:center; gap:1.8rem; margin:2rem 0 3.5rem; }
 .article-card{
   background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:14px;
@@ -177,6 +184,18 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
   header.site.mobile-nav-open nav.site ul{ display:flex; }
   .blog-hero h1{ font-size:1.7rem; }
 }
+@media (max-width:640px){
+  .blog-hero{ padding:2rem 0 0.8rem; }
+  .article-grid{ grid-template-columns:1fr; gap:0.7rem; margin:1.2rem 0 2.5rem; }
+  .article-card{ flex-direction:row; align-items:center; border-radius:12px; }
+  .article-card img{ width:84px; height:84px; flex-shrink:0; margin:0.6rem 0 0.6rem 0.6rem; border-radius:8px; }
+  .article-card .article-card-body{ padding:0.6rem 0.9rem; }
+  .article-card .eyebrow{ font-size:0.62rem; margin:0 0 0.15rem; }
+  .article-card h2{ font-size:0.98rem; line-height:1.3; margin:0; }
+  .article-card p:not(.eyebrow), .article-card .read-more{ display:none; }
+  .topic-bar{ flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; margin:0 -5%; padding:0.2rem 5% 0.4rem; scrollbar-width:none; }
+  .topic-bar::-webkit-scrollbar{ display:none; }
+}
 @media (max-width:420px){
   header.site .logo img{ height:30px; }
 }
@@ -205,8 +224,17 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
 </section>
 
 <div class="wrap">
+  <div class="topic-bar" role="group" aria-label="Trier les articles par sujet">
+    <button class="topic-btn active" data-topic="all" onclick="filterTopic('all', this)">Tous <span>29</span></button>
+    <button class="topic-btn" data-topic="pharmacie" onclick="filterTopic('pharmacie', this)">Pharmacie <span>12</span></button>
+    <button class="topic-btn" data-topic="projet" onclick="filterTopic('projet', this)">Préparer son projet <span>8</span></button>
+    <button class="topic-btn" data-topic="opticiens" onclick="filterTopic('opticiens', this)">Opticiens <span>2</span></button>
+    <button class="topic-btn" data-topic="bouche" onclick="filterTopic('bouche', this)">Métiers de bouche <span>4</span></button>
+    <button class="topic-btn" data-topic="ergonomie" onclick="filterTopic('ergonomie', this)">Ergonomie <span>3</span></button>
+    <button class="topic-btn" data-topic="parcours" onclick="filterTopic('parcours', this)">Mon parcours <span>2</span></button>
+  </div>
   <div class="article-grid">
-    <a class="article-card" href="/blog/zones-chaudes-zones-froides-pharmacie">
+    <a class="article-card" href="/blog/zones-chaudes-zones-froides-pharmacie" data-topics="pharmacie">
       <img src="/assets/images/ambiances/pharmacie/chaleureuse-terracotta-09-parcours-mobilier-corrige.jpg" alt="Visuel IA : parcours client et mobilier dans une pharmacie" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Merchandising</p>
@@ -215,7 +243,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/hauteur-des-yeux-sectorisation-gammes-pharmacie">
+    <a class="article-card" href="/blog/hauteur-des-yeux-sectorisation-gammes-pharmacie" data-topics="pharmacie">
       <img src="/assets/images/ambiances/pharmacie/06-bebe-enfant-future-maman.jpg" alt="Visuel IA : univers bébé et future maman dans une pharmacie" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Merchandising</p>
@@ -224,7 +252,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/entretenir-lineaires-mises-en-avant-pharmacie">
+    <a class="article-card" href="/blog/entretenir-lineaires-mises-en-avant-pharmacie" data-topics="pharmacie">
       <img src="/assets/images/ambiances/pharmacie/08-promotions-tetes-gondole.jpg" alt="Visuel IA : promotions et têtes de gondole dans une pharmacie" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Coaching</p>
@@ -233,7 +261,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/bureau-assis-debout-electrique-criteres">
+    <a class="article-card" href="/blog/bureau-assis-debout-electrique-criteres" data-topics="ergonomie">
       <img src="/assets/images/bureaux-nathpro-deux-personnes.jpg" alt="Bureaux assis-debout électriques" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Poste de travail</p>
@@ -242,7 +270,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/renover-magasin-optique-a-qui-confier-quoi">
+    <a class="article-card" href="/blog/renover-magasin-optique-a-qui-confier-quoi" data-topics="opticiens">
       <img src="/assets/images/ambiances/optique/optic-nature-vert-sauge-chaleureux.jpg" alt="Visuel IA : magasin d&#x27;optique chaleureux vert sauge" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Opticiens</p>
@@ -251,7 +279,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/ambiance-chaleureuse-boulangerie-patisserie">
+    <a class="article-card" href="/blog/ambiance-chaleureuse-boulangerie-patisserie" data-topics="bouche">
       <img src="/assets/images/ambiances/boulangerie/03-boulangerie-francaise-chaleureuse-elegante.jpg" alt="Visuel IA : boulangerie française chaleureuse et élégante" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Boulangerie-pâtisserie</p>
@@ -260,7 +288,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/ambiance-contemporaine-boucherie-charcuterie">
+    <a class="article-card" href="/blog/ambiance-contemporaine-boucherie-charcuterie" data-topics="bouche">
       <img src="/assets/images/ambiances/boucherie/boucherie-charcuterie-traiteur-vert-olive.jpg" alt="Visuel IA : boucherie-charcuterie traiteur vert olive" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Boucherie-charcuterie</p>
@@ -269,7 +297,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/agencement-boulangerie-patisserie-preparer-projet">
+    <a class="article-card" href="/blog/agencement-boulangerie-patisserie-preparer-projet" data-topics="bouche">
       <img src="/assets/images/ambiances/boulangerie/06-interieur-chaleureux-boulangerie-patisserie.jpg" alt="Visuel IA : intérieur chaleureux de boulangerie-pâtisserie" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Boulangerie-pâtisserie</p>
@@ -278,7 +306,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/agenceur-boucherie-charcuterie-criteres-de-choix">
+    <a class="article-card" href="/blog/agenceur-boucherie-charcuterie-criteres-de-choix" data-topics="bouche">
       <img src="/assets/images/ambiances/boucherie/08-boucherie-charcuterie-francaise-chaleureuse.jpg" alt="Visuel IA : boucherie-charcuterie française chaleureuse" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Boucherie-charcuterie</p>
@@ -287,7 +315,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/lire-plan-agenceur-points-a-verifier">
+    <a class="article-card" href="/blog/lire-plan-agenceur-points-a-verifier" data-topics="projet">
       <img src="/assets/images/ambiances/pharmacie/theme04-03-ilot-central.jpg" alt="Visuel IA : îlot central dans un point de vente" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Projet de modernisation</p>
@@ -296,7 +324,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/questions-a-poser-agenceur-avant-de-signer">
+    <a class="article-card" href="/blog/questions-a-poser-agenceur-avant-de-signer" data-topics="projet">
       <img src="/assets/images/ambiances/pharmacie/ambiance-terracotta-vue-generale-comptoirs-otc-corrigee-03.jpg" alt="Visuel IA : vue générale des comptoirs d&#x27;une pharmacie terracotta" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Projet de modernisation</p>
@@ -305,7 +333,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/photos-a-preparer-avant-visite-agenceur">
+    <a class="article-card" href="/blog/photos-a-preparer-avant-visite-agenceur" data-topics="projet">
       <img src="/assets/images/ambiances/pharmacie/01-facade-exterieure-2.jpg" alt="Visuel IA : façade extérieure d&#x27;une pharmacie" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Projet de modernisation</p>
@@ -314,7 +342,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/cahier-des-charges-agencement-modele">
+    <a class="article-card" href="/blog/cahier-des-charges-agencement-modele" data-topics="projet">
       <img src="/assets/images/ambiances/optique/optic-moderne-design.jpg" alt="Visuel IA : magasin d&#x27;optique moderne" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Projet de modernisation</p>
@@ -323,7 +351,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/glossaire-agencement-merchandising">
+    <a class="article-card" href="/blog/glossaire-agencement-merchandising" data-topics="projet">
       <img src="/assets/images/ambiances/pharmacie/ambiance-mauve-02-comptoirs-otc-categories.jpg" alt="Visuel IA : comptoirs et univers de produits dans une pharmacie" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Glossaire</p>
@@ -332,7 +360,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/idees-recues-agencement-commerce">
+    <a class="article-card" href="/blog/idees-recues-agencement-commerce" data-topics="projet">
       <img src="/assets/images/ambiances/fromagerie/12-fromagerie-terracotta-vitrine-l-vin-confiture-miel.jpg" alt="Visuel IA : fromagerie terracotta avec vitrine" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Projet de modernisation</p>
@@ -341,7 +369,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/planning-projet-modernisation-commerce">
+    <a class="article-card" href="/blog/planning-projet-modernisation-commerce" data-topics="projet">
       <img src="/assets/images/ambiances/cave/22-cave-bibliotheque-terroirs-sans-bandeau.jpg" alt="Visuel IA : cave à vin aménagée en bibliothèque de terroirs" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Projet de modernisation</p>
@@ -350,7 +378,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/ce-que-je-regarde-en-entrant-dans-une-pharmacie">
+    <a class="article-card" href="/blog/ce-que-je-regarde-en-entrant-dans-une-pharmacie" data-topics="pharmacie">
       <img src="/assets/images/ambiances/pharmacie/devanture-pharmacie.jpg" alt="Visuel IA : devanture d&#x27;une pharmacie" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Portrait</p>
@@ -359,7 +387,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/visuels-ia-ambiances-inspiration">
+    <a class="article-card" href="/blog/visuels-ia-ambiances-inspiration" data-topics="parcours">
       <img src="/assets/images/ambiances/optique/optic-terracotta-sauge-design.jpg" alt="Visuel IA : magasin d&#x27;optique terracotta et sauge" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Ambiance</p>
@@ -368,7 +396,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/poste-preparation-piluliers-pda-ergonomie">
+    <a class="article-card" href="/blog/poste-preparation-piluliers-pda-ergonomie" data-topics="pharmacie ergonomie">
       <img src="/assets/images/ambiances/pharmacie/pharmacie-bureau-piluliers.jpg" alt="Visuel IA : postes de préparation des piluliers assis-debout en pharmacie" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Ergonomie</p>
@@ -377,7 +405,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/conseil-associe-pharmacie-equipe">
+    <a class="article-card" href="/blog/conseil-associe-pharmacie-equipe" data-topics="pharmacie">
       <img src="/assets/images/ambiances/pharmacie/ambiance-beige-comptoirs-otc-01.jpg" alt="Visuel IA : comptoirs de conseil dans une pharmacie" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Coaching</p>
@@ -386,7 +414,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/preparer-projet-modernisation-point-de-vente">
+    <a class="article-card" href="/blog/preparer-projet-modernisation-point-de-vente" data-topics="projet">
       <img src="/assets/images/ambiances/pharmacie/pharmacie-moderne-vue-validee.jpg" alt="Visuel IA : vue intérieure d&#x27;une pharmacie moderne" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Projet de modernisation</p>
@@ -395,7 +423,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/ergonomie-opticien-atelier-plan-de-travail">
+    <a class="article-card" href="/blog/ergonomie-opticien-atelier-plan-de-travail" data-topics="opticiens ergonomie">
       <img src="/assets/images/ambiances/optique/optic-atelier-visuel-optique.jpg" alt="Visuel IA : opticiens à leurs postes d&#x27;atelier assis-debout" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Ergonomie</p>
@@ -404,7 +432,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/audit-point-de-vente-pharmacie-que-regarder">
+    <a class="article-card" href="/blog/audit-point-de-vente-pharmacie-que-regarder" data-topics="pharmacie">
       <img src="/assets/images/ambiances/pharmacie/elegante-et-apaisante-09-parcours-client-mobilier-proposition.jpg" alt="Visuel IA : parcours client et mobilier dans une pharmacie" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Audit et merchandising</p>
@@ -413,7 +441,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/merchandising-pharmacie-ma-methode">
+    <a class="article-card" href="/blog/merchandising-pharmacie-ma-methode" data-topics="pharmacie">
       <img src="/assets/images/bio-lingettes-apres.jpg" alt="Linéaire en pharmacie après la mise en place verticale des lingettes" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Portrait</p>
@@ -422,7 +450,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/zone-de-conseil-pharmacie-erreurs">
+    <a class="article-card" href="/blog/zone-de-conseil-pharmacie-erreurs" data-topics="pharmacie">
       <img src="/assets/images/ambiances/pharmacie/vue-07-ordonnances-conseils-5-comptoirs-bleu-canard.jpg" alt="Visuel IA : comptoirs d&#x27;ordonnances et de conseil dans une pharmacie" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Merchandising</p>
@@ -431,7 +459,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/espace-de-confidentialite-pharmacie">
+    <a class="article-card" href="/blog/espace-de-confidentialite-pharmacie" data-topics="pharmacie">
       <img src="/assets/images/ambiances/pharmacie/confidentialite-vaccination.jpg" alt="Visuel IA : espace de confidentialité pour la vaccination en pharmacie" loading="lazy">
       <div class="article-card-body">
         <p class="eyebrow">Aménagement</p>
@@ -440,7 +468,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/agencement-pharmacie-chiffre-affaires">
+    <a class="article-card" href="/blog/agencement-pharmacie-chiffre-affaires" data-topics="pharmacie">
       <img src="/assets/images/ambiances/pharmacie/09-dermocosmetique-moderne.jpg" alt="Visuel IA : pharmacie, espace dermocosmétique">
       <div class="article-card-body">
         <p class="eyebrow">Merchandising et agencement</p>
@@ -449,7 +477,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/reamenager-pharmacie-guide-pratique">
+    <a class="article-card" href="/blog/reamenager-pharmacie-guide-pratique" data-topics="pharmacie">
       <img src="/assets/images/ambiances/pharmacie/ambiance-bois-marbre-vue-generale-comptoirs-otc-corrigee-02.jpg" alt="Visuel IA : pharmacie, vue générale des comptoirs">
       <div class="article-card-body">
         <p class="eyebrow">Guide pratique</p>
@@ -458,7 +486,7 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
         <span class="read-more">Lire l'article →</span>
       </div>
     </a>
-    <a class="article-card" href="/blog/histoire-de-nathalie">
+    <a class="article-card" href="/blog/histoire-de-nathalie" data-topics="parcours">
       <img src="/assets/images/nathalie-contact.jpg" alt="Nathalie Fernandes, Fondatrice de NathPro Conseil">
       <div class="article-card-body">
         <p class="eyebrow">Portrait</p>
@@ -489,5 +517,24 @@ footer.site .copy{ font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1.
   </div>
 </footer>
 
+<script>
+function filterTopic(topic, btn){
+  document.querySelectorAll('.topic-btn').forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('.article-card').forEach(c => {
+    const show = topic === 'all' || (' ' + c.dataset.topics + ' ').indexOf(' ' + topic + ' ') !== -1;
+    c.classList.toggle('is-hidden', !show);
+  });
+  try { history.replaceState(null, '', topic === 'all' ? location.pathname : '#' + topic); } catch(e){}
+}
+(function(){
+  const t = location.hash.slice(1);
+  const b = t && document.querySelector('.topic-btn[data-topic="' + t + '"]');
+  if(b){
+    filterTopic(t, b);
+    const bar = b.parentNode;
+    bar.scrollLeft = b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2;
+  }
+})();
+</script>
 </body>
 </html>
