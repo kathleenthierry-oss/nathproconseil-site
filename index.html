@@ -556,6 +556,30 @@ figure.project-card{ margin:0; }
 .exp-note{ font-size:0.85rem; color:var(--color-text-muted); font-style:italic; margin:0.9rem 0 0; }
 .carsat-box{ margin-top:0.9rem; padding:0.8rem 1rem; background:var(--color-cream); border-left:3px solid var(--color-gold); border-radius:6px; font-size:0.88rem; }
 .exp-actions{ display:flex; align-items:center; gap:1.4rem; flex-wrap:wrap; margin-top:1.2rem; }
+/* --- Refonte déc. 2026 --- */
+.flip-card-back .flip-more{ display:inline-block; margin-top:0.6rem; color:var(--color-gold); font-weight:700; font-size:0.78rem; text-decoration:none; }
+.flip-card-back .flip-more:hover{ text-decoration:underline; }
+.home-block{ background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:12px; padding:1.8rem 2rem; }
+.home-block ul{ margin:0.9rem 0 0; padding-left:1.1rem; }
+.home-block li{ font-size:0.95rem; margin-bottom:0.5rem; }
+.objective{ text-align:center; max-width:760px; margin:0 auto; }
+.objective p{ font-family:var(--font-heading); font-style:italic; font-size:1.25rem; color:var(--color-accent-text); line-height:1.5; margin:0; }
+.photo-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1.2rem 0 0.4rem; }
+.photo-row.two{ grid-template-columns:1fr 1fr; }
+.photo-row figure{ margin:0; }
+.photo-row img{ width:100%; height:220px; object-fit:cover; border-radius:10px; display:block; }
+.photo-row figcaption{ font-size:0.78rem; color:var(--color-text-muted); font-style:italic; margin-top:0.4rem; text-align:center; }
+.field-note{ font-size:0.8rem; color:var(--color-text-muted); font-style:italic; margin:0.6rem 0 0; }
+.exp-example{ margin-top:1.2rem; background:var(--color-cream); border-radius:10px; padding:1.1rem 1.3rem; }
+.exp-example strong{ display:block; font-family:var(--font-heading); color:var(--color-gold-text); margin-bottom:0.3rem; }
+.exp-example p{ font-size:0.92rem; margin:0; }
+.exp-example .photo-row img{ height:180px; }
+.exp-section .exp-intro{ margin-bottom:0; }
+.exp-section .exp-after{ font-size:0.92rem; margin:0.9rem 0 0; color:var(--color-text-muted); }
+.opt-card{ margin-top:2rem; border:1px solid var(--color-border); border-radius:14px; background:var(--color-bg-card); padding:2rem 2.4rem; }
+.opt-card h2{ font-size:1.3rem; }
+.opt-card p{ max-width:720px; }
+@media (max-width:640px){ .photo-row, .photo-row.two{ grid-template-columns:1fr; } .photo-row img, .exp-example .photo-row img{ height:auto; max-height:420px; } .home-block, .opt-card{ padding:1.4rem; } }
 @media (max-width:800px){
   .domains-grid .flip-card:last-child:nth-child(3n+1){ grid-column:auto; }
   .hero h1.hero-title{ font-size:1.5rem; }
@@ -630,9 +654,9 @@ figure.project-card{ margin:0; }
         <figcaption class="ai-caption">Visuel NathPro Conseil, créé avec l'IA</figcaption>
       </figure>
       <div>
-        <p class="eyebrow" style="line-height:2;">Audit · Merchandising · Conseil en agencement ·<br>Ergonomie du poste de travail</p>
-        <h1 class="hero-title">Audit, merchandising et conseil en agencement en Auvergne</h1>
-        <p class="lead">Mon engagement : vous aider à faire de votre espace un lieu qui vous ressemble, qui attire vos clients et qui facilite leur parcours.</p>
+        <p class="eyebrow" style="line-height:1.7;">Audit, merchandising et conseil en agencement pour les officines d'Auvergne et des départements voisins</p>
+        <h1 class="hero-title">Un regard terrain pour faire évoluer votre officine.</h1>
+        <p class="lead">Je vous aide à décider quoi changer dans votre espace de vente et par où commencer.</p>
       </div>
     </section>
 
@@ -647,52 +671,25 @@ figure.project-card{ margin:0; }
     </section>
 
     <section class="tight">
-      <p class="eyebrow">Comment je vous accompagne</p>
-      <h2 style="font-size:1.3rem;">Un accompagnement simple, en 4 étapes</h2>
-      <div class="simple-steps">
-        <div class="simple-step">
-          <h3>J'échange avec vous</h3>
-          <p>Un premier rendez-vous, en présentiel ou en visio, pour comprendre vos besoins et votre image de marque.</p>
-        </div>
-        <div class="simple-step">
-          <h3>J'audite et je préconise</h3>
-          <p>Je regarde votre point de vente avec les yeux de vos clients et je vous remets un plan de merchandising adapté à votre clientèle.</p>
-        </div>
-        <div class="simple-step">
-          <h3>Je vous oriente</h3>
-          <p>Vers des agenceurs ou des architectes, et je vous aide à clarifier vos critères de choix. Le choix et le contrat restent entre vous et le professionnel.</p>
-        </div>
-        <div class="simple-step">
-          <h3>J'optimise</h3>
-          <p>Je regarde avec vous les plans de l'agenceur ou de l'architecte choisi et j'apporte mes préconisations merchandising.</p>
-        </div>
+      <div class="terrain-card">
+        <strong>Mon regard sur votre officine</strong>
+        <p>30 ans d'expérience dans le secteur pharmaceutique, dont 18 ans chez Expanscience aux côtés des équipes officinales en développement commercial, formation et merchandising. Formée au design d'espace et certifiée formatrice en entreprise (CCE), j'interviens concrètement sur le terrain pour repenser et dynamiser votre pharmacie.</p>
       </div>
     </section>
 
     <section class="tight">
-      <h2 style="font-size:1.3rem;">Dans quels domaines puis-je vous conseiller ?</h2>
+      <h2 style="font-size:1.3rem;">Dans quels domaines puis-je vous accompagner ?</h2>
       <div class="domains-grid">
         <div class="flip-card" onclick="this.classList.toggle('flipped')">
           <div class="flip-card-inner">
             <div class="flip-card-front">
-              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-              <span>Réorganisation et optimisation de votre espace de travail et/ou de vente</span>
+              <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <span>Étude géomarketing</span>
               <div class="tap-hint">Cliquer pour le détail</div>
             </div>
             <div class="flip-card-back">
-              <p>J'analyse la circulation, le stockage et les postes de travail pour vous aider à repenser l'existant sans tout reconstruire. L'objectif : plus de fluidité au quotidien, pour vos équipes comme pour vos clients.</p>
-            </div>
-          </div>
-        </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
-              <span>Conseil en ergonomie du poste de travail</span>
-              <div class="tap-hint">Cliquer pour le détail</div>
-            </div>
-            <div class="flip-card-back">
-              <p>Bureau, poste de télétravail, salle de réunion, plan de travail de l'opticien ou de préparation des piluliers (PDA) : chaque métier a ses gestes et ses contraintes. Je vous conseille sur le poste de travail, le mobilier et l'aménagement adaptés à votre activité, même dans un espace réduit.</p>
+              <p>J'analyse votre zone de chalandise, le profil de votre population et l'offre de santé alentour pour adapter vos gammes et réorganiser vos univers selon le potentiel de votre secteur.</p>
+              <a class="flip-more" href="/mes-expertises#exp-geomarketing" onclick="event.stopPropagation(); return goToExpertise('exp-geomarketing');">En savoir plus →</a>
             </div>
           </div>
         </div>
@@ -700,11 +697,12 @@ figure.project-card{ margin:0; }
           <div class="flip-card-inner">
             <div class="flip-card-front">
               <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
-              <span>Audit et merchandising de votre point de vente</span>
+              <span>Audit et merchandising</span>
               <div class="tap-hint">Cliquer pour le détail</div>
             </div>
             <div class="flip-card-back">
-              <p>Je regarde votre point de vente avec les yeux de vos clients : parcours, linéaires, zones de conseil, mises en avant. Je vous remets un plan de merchandising et des recommandations adaptés à votre clientèle.</p>
+              <p>J'observe votre espace de vente, sur place ou à distance, et je vous propose des actions concrètes. Je peux aussi réimplanter vos rayons directement avec votre équipe.</p>
+              <a class="flip-more" href="/mes-expertises#exp-merchandising" onclick="event.stopPropagation(); return goToExpertise('exp-merchandising');">En savoir plus →</a>
             </div>
           </div>
         </div>
@@ -712,23 +710,12 @@ figure.project-card{ margin:0; }
           <div class="flip-card-inner">
             <div class="flip-card-front">
               <svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11h18V9"/><line x1="9" y1="20" x2="9" y2="13"/><line x1="15" y1="20" x2="15" y2="13"/></svg>
-              <span>Ambiance de votre magasin d'optique ou de votre commerce de bouche</span>
+              <span>Conseil en agencement</span>
               <div class="tap-hint">Cliquer pour le détail</div>
             </div>
             <div class="flip-card-back">
-              <p>Je vous conseille sur l'ambiance générale et l'esprit de votre espace, pour qu'il raconte votre histoire et donne envie d'entrer, de rester et de revenir.</p>
-            </div>
-          </div>
-        </div>
-        <div class="flip-card" onclick="this.classList.toggle('flipped')">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <svg viewBox="0 0 24 24"><path d="M9 3h6l3 7H6l3-7z"/><line x1="12" y1="10" x2="12" y2="21"/><line x1="7" y1="21" x2="17" y2="21"/></svg>
-              <span>Mise en scène de votre parcours de visite client</span>
-              <div class="tap-hint">Cliquer pour le détail</div>
-            </div>
-            <div class="flip-card-back">
-              <p>Chaque étape du parcours peut devenir un moment fort : mise en lumière des produits, points d'arrêt stratégiques, signalétique soignée. Je vous conseille pour capter l'attention de vos clients au bon moment.</p>
+              <p>Du simple relooking au transfert complet, je vous aide à définir vos besoins, je rédige votre cahier des charges et vous accompagne dans le choix de votre agenceur.</p>
+              <a class="flip-more" href="/mes-expertises#exp-agencement" onclick="event.stopPropagation(); return goToExpertise('exp-agencement');">En savoir plus →</a>
             </div>
           </div>
         </div>
@@ -736,14 +723,100 @@ figure.project-card{ margin:0; }
           <div class="flip-card-inner">
             <div class="flip-card-front">
               <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.6c3 .2 5.5 2 5.5 5.4"/></svg>
-              <span>Coaching de vos équipes : conseil associé et merchandising</span>
+              <span>Coaching de vos équipes</span>
               <div class="tap-hint">Cliquer pour le détail</div>
             </div>
             <div class="flip-card-back">
-              <p>Je coache vos équipes sur place, à partir de situations réelles : écouter le besoin du patient ou du client, proposer le bon complément, entretenir vos linéaires et vos mises en avant.</p>
+              <p>Je coache vos collaborateurs au merchandising et au conseil associé à partir de situations réelles, vécues en rayon et au comptoir.</p>
+              <a class="flip-more" href="/mes-expertises#exp-formation" onclick="event.stopPropagation(); return goToExpertise('exp-formation');">En savoir plus →</a>
             </div>
           </div>
         </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+              <span>Conseil en ergonomie</span>
+              <div class="tap-hint">Cliquer pour le détail</div>
+            </div>
+            <div class="flip-card-back">
+              <p>Je vous conseille dans le choix de mobilier ergonomique, comme les bureaux assis-debout et les plans de travail électriques pour la préparation des piluliers.</p>
+              <a class="flip-more" href="/mes-expertises#exp-ergonomie" onclick="event.stopPropagation(); return goToExpertise('exp-ergonomie');">En savoir plus →</a>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <svg viewBox="0 0 24 24"><circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14h4"/><path d="M3 14l1.5-6h2"/><path d="M21 14l-1.5-6h-2"/></svg>
+              <span>Opticiens et métiers de bouche</span>
+              <div class="tap-hint">Cliquer pour le détail</div>
+            </div>
+            <div class="flip-card-back">
+              <p>J'accompagne les commerçants indépendants dans la modernisation de leur boutique et l'aménagement de leurs espaces de travail.</p>
+              <a class="flip-more" href="/mes-expertises#exp-commerces" onclick="event.stopPropagation(); return goToExpertise('exp-commerces');">En savoir plus →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tight">
+      <div class="home-block">
+        <p class="eyebrow">Mon expérience en officine</p>
+        <p style="margin-bottom:0;">Au fil de mes missions sur le terrain, j'ai aidé de nombreux titulaires et leurs équipes à rendre leurs rayons plus clairs et plus vendeurs :</p>
+        <ul>
+          <li><strong>Merchandising et performance commerciale :</strong> réimplantation du rayon bébé autour des lingettes Mustela, en travaillant la verticalité, l'effet de masse et le repérage rapide des gammes par type de peau.</li>
+          <li><strong>Category management et conseil associé :</strong> création des pôles « Petits bobos » et « Future et jeune maman » pour fluidifier le parcours d'achat et faciliter le conseil au comptoir.</li>
+          <li><strong>Optimisation de l'existant à budget maîtrisé :</strong> réorganisation complète d'un espace de vente avec de simples étagères blanches pour moderniser l'officine sans gros travaux.</li>
+        </ul>
+        <div class="photo-row">
+          <figure><img src="/assets/images/bio-lingettes-avant.jpg" alt="Linéaire en pharmacie avant la mise en place verticale des lingettes" width="1000" height="1339" loading="lazy"><figcaption>Avant : les lingettes en bas de l'étagère</figcaption></figure>
+          <figure><img src="/assets/images/bio-lingettes-apres.jpg" alt="Linéaire en pharmacie après la mise en place verticale des lingettes" width="1000" height="1339" loading="lazy"><figcaption>Après : les lingettes en vertical, au centre des gammes</figcaption></figure>
+          <figure><img src="/assets/images/bio-pole-future-maman.jpg" alt="Pôle future et jeune maman organisé selon le category management en pharmacie" width="1000" height="750" loading="lazy"><figcaption>Le pôle « Future et jeune maman »</figcaption></figure>
+        </div>
+        <p class="field-note">Exemples issus de mon parcours professionnel chez Expanscience.</p>
+        <div class="exp-actions">
+          <a class="exp-more-link" style="margin-top:0;" href="/qui-suis-je" onclick="goToPage('apropos'); return false;">Découvrir mon parcours <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="exp-more-link" style="margin-top:0;" href="/mes-expertises" onclick="goToPage('expertises'); return false;">Voir mes expertises <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tight">
+      <div class="objective">
+        <p class="eyebrow" style="justify-content:center;">Mon objectif</p>
+        <p>Rendre votre officine plus lisible pour vos patients, plus fluide pour vos équipes et plus performante au quotidien.</p>
+      </div>
+    </section>
+
+    <section class="tight">
+      <p class="eyebrow">Comment je vous accompagne</p>
+      <h2 style="font-size:1.3rem;">Un accompagnement en quatre étapes</h2>
+      <div class="simple-steps">
+        <div class="simple-step">
+          <h3>J'écoute</h3>
+          <p>Nous échangeons, sur place ou en visio, pour cerner vos attentes, vos contraintes et vos priorités.</p>
+        </div>
+        <div class="simple-step">
+          <h3>J'analyse</h3>
+          <p>J'observe le fonctionnement de votre espace et j'analyse vos chiffres de vente pour voir ce qui fonctionne ou non, et repérer ce qui freine le confort de votre équipe.</p>
+        </div>
+        <div class="simple-step">
+          <h3>Je préconise</h3>
+          <p>Je vous remets des recommandations claires, chiffrées et adaptées à votre budget.</p>
+        </div>
+        <div class="simple-step">
+          <h3>Je vous accompagne</h3>
+          <p>De la validation des plans jusqu'à la mise en place en rayon, je reste à vos côtés selon la formule choisie.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tight">
+      <div class="home-block">
+        <p class="eyebrow">Aussi pour les opticiens et les métiers de bouche</p>
+        <p style="margin:0;">Un savoir-faire également dédié aux commerçants indépendants : j'aide les opticiens et les professionnels des métiers de bouche à repenser leur surface de vente et à améliorer l'ergonomie de leurs postes de travail.</p>
       </div>
     </section>
 
@@ -1275,23 +1348,19 @@ figure.project-card{ margin:0; }
       <div class="more-row">
         <button class="filter-btn more-btn" id="moreBtn" onclick="toggleMoreAmbiances(this)" aria-expanded="false">En savoir plus</button>
       </div>
-
-      <div class="terrain-card">
-        <strong>30 ans de terrain</strong>
-        <p>30 ans dans le milieu pharmaceutique dont 18 ans de merchandising et d'accompagnement des équipes en officine ; formatrice certifiée (CCE) ; formation en décoration et design d'espace.</p>
-      </div>
     </section>
 
     <section class="tight">
       <div class="contact-strip">
         <img class="ph-circle" src="/assets/images/nathalie-contact.jpg" alt="Nathalie, Fondatrice de NathPro Conseil">
         <div>
-          <strong>Échangeons sur votre projet</strong>
+          <strong>Un projet en tête ? Parlons-en simplement.</strong>
           <span class="muted" style="font-size:0.85rem;">Nathalie — Fondatrice de NathPro Conseil</span>
           <div class="contact-details">
             <span>📞 <a href="tel:0661243272">06 61 24 32 72</a></span>
             <span>✉️ <a href="mailto:Nathalie.f@nathproconseil.fr">Nathalie.f@nathproconseil.fr</a></span>
           </div>
+          <button class="cta-big" style="margin-top:0.9rem;" onclick="openDevis()">Demander un devis</button>
         </div>
       </div>
     </section>
@@ -1343,66 +1412,49 @@ figure.project-card{ margin:0; }
       <div>
         <p class="eyebrow">Qui suis-je ?</p>
         <h1>Nathalie,<br><span style="font-family:var(--font-heading); font-size:1.15rem; font-weight:400; color:rgba(255,255,255,0.85);">votre partenaire terrain de proximité</span></h1>
-        <p class="tagline-big">Mon engagement : vous aider à faire de votre espace un lieu qui vous ressemble, qui attire vos clients et qui facilite leur parcours.</p>
+        <p class="tagline-big">30 ans d'expérience dans le secteur pharmaceutique, alliés à mes compétences en merchandising, coaching et design d'espace, pour faire progresser votre officine au quotidien.</p>
       </div>
     </div>
 
     <div class="about-unified">
       <div class="about-unified-stats">
-        <div><div class="num">30 ans</div><div class="label">d'expérience terrain</div></div>
-        <div><div class="num">18 ans</div><div class="label">en merchandising et accompagnement des équipes</div></div>
-        <div><div class="num">100%</div><div class="label">présence locale, Auvergne et alentours</div></div>
+        <div><div class="num">30 ans</div><div class="label">d'expérience dans le secteur pharmaceutique</div></div>
+        <div><div class="num">18 ans</div><div class="label">en développement, formation et merchandising chez Expanscience</div></div>
+        <div><div class="num">100 % local</div><div class="label">un accompagnement réactif et de proximité</div></div>
       </div>
       <div class="about-unified-story">
         <p class="eyebrow">Mon histoire</p>
-        <p>Après plus de 30 ans à arpenter le terrain dans le milieu pharmaceutique (commerce, merchandising et formation), j'ai voulu mettre cette expérience au service d'un métier qui me passionne vraiment : repenser les espaces professionnels.</p>
-        <p>Complétée par une formation en décoration et design d'espace, j'accompagne les commerçants et professionnels d'Auvergne et de ses alentours dans leur projet de modernisation et dans l'amélioration de leurs conditions de travail : conseil sur le poste de travail, aide pour clarifier vos critères de choix d'un agenceur ou d'un architecte et, pour les pharmacies, audit, merchandising et coaching des équipes.</p>
-        <p style="margin:0;"><a class="exp-more-link" style="margin-top:0;" href="/blog/histoire-de-nathalie">Lire mon parcours complet <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+        <p>En 30 ans de carrière dans le monde pharmaceutique, j'ai connu toutes les facettes du métier : recherche et développement, fabrication, répartition et développement commercial.</p>
+        <p>Pendant 18 ans chez Expanscience, comme déléguée en développement, formation et merchandising, j'ai travaillé main dans la main avec les pharmaciens et leurs équipes. Ensemble, nous avons réorganisé des rayons, créé des pôles thématiques et développé le conseil associé. C'est sur le terrain, face aux réalités quotidiennes du comptoir, qu'est née ma passion pour l'agencement.</p>
+        <p>Pour aller plus loin, je me suis formée à la décoration et au design d'espace, puis j'ai passé deux mois en immersion chez des agenceurs spécialisés (pharmacies, magasins d'optique et commerces de bouche).</p>
+        <p>J'ai complété ce bagage par un parcours à la CCI en management, pilotage de données et gestion d'entreprise, couronné par un certificat de compétences en entreprise (CCE) de formatrice. NathPro Conseil est né de cette double culture : la connaissance fine du médicament et le sens pratique de l'espace commercial.</p>
+        <p style="margin:0;"><a class="exp-more-link" style="margin-top:0;" href="/blog/histoire-de-nathalie">Découvrir mon parcours complet <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
       </div>
     </div>
 
     <div class="local-partner">
       <div class="visual">
         <span class="pin">📍 Basée en Auvergne</span>
-        <h3>Un regard de terrain sur votre projet</h3>
-        <p>Basée en Auvergne, comme vous, je suis présente à vos côtés pour définir votre besoin, vous orienter vers des agenceurs ou des architectes, clarifier vos critères de choix et regarder avec vous leurs plans sous l'angle du merchandising.</p>
+        <h3>Ma façon de travailler</h3>
+        <p>Basée en Auvergne, j'interviens aussi en Corrèze, Creuse et Loire.</p>
       </div>
       <div class="text">
-        <p class="eyebrow">Votre clientèle d'abord</p>
-        <p style="margin-bottom:0.5rem;">Être proche de vous, c'est pouvoir réagir vite et vous conseiller en connaissant votre terrain.</p>
-        <ul>
-          <li>Je pars de vos clients : ce qu'ils cherchent, où ils hésitent, ce qui les fait acheter.</li>
-          <li>30 ans de terrain en pharmacie : je repère vite ce qui freine vos ventes.</li>
-          <li>Une aide pour clarifier vos critères de choix d'agenceur ou d'architecte, et un regard merchandising sur ses plans.</li>
-          <li>Une vraie connaissance du terrain : pharmacies, commerces, bureaux de la région</li>
-        </ul>
+        <p style="margin:0;">Votre clientèle, votre local et votre équipe ne ressemblent à aucun autre. Je pars toujours de votre réalité terrain et des habitudes de vos patients pour trouver des solutions concrètes, faciles à appliquer au quotidien, qu'il s'agisse de retravailler un linéaire, de coacher vos collaborateurs ou de vous accompagner dans un projet de réagencement.</p>
       </div>
     </div>
 
-    <div class="ergo-partner">
-      <div class="visual">
-        <span class="pin">Ergonomie</span>
-        <h3>Conseil en ergonomie du poste de travail</h3>
-        <p>Le confort au travail ne devrait jamais être une option.</p>
-      </div>
-      <div class="text">
-        <p class="eyebrow">Mon approche</p>
-        <p style="margin-bottom:0.5rem;">Chaque métier a ses gestes et ses contraintes : bureau, plan de préparation des piluliers en pharmacie, poste d'atelier de l'opticien, plan de travail en métiers de bouche.</p>
-        <ul>
-          <li>Bureaux et plans de travail assis-debout électriques, adaptés à votre métier</li>
-          <li>Conseil d'aménagement ergonomique</li>
-          <li>Pour les bureaux d'entreprise comme pour les postes de télétravail</li>
-        </ul>
-      </div>
+    <div class="opt-card">
+      <h2>Un accompagnement adapté aux opticiens et métiers de bouche</h2>
+      <p>Formée au design d'espace et sensibilisée aux enjeux d'agencement et d'ergonomie lors de mon immersion chez des agenceurs spécialisés, j'accompagne aussi les opticiens et les métiers de bouche. Mon rôle : vous aider à moderniser votre boutique, structurer votre parcours client et rendre vos espaces de travail plus confortables.</p>
     </div>
 
     <section class="tight">
       <div class="cta-banner">
         <div>
           <strong>Un projet en tête ?</strong>
-          <span>Parlons-en.</span>
+          <span>Parlons-en simplement.</span>
         </div>
-        <button class="cta-big" onclick="openDevis()">Demander un devis</button>
+        <button class="cta-big" onclick="openContact()">Échangeons sur votre projet</button>
       </div>
     </section>
 
@@ -1450,57 +1502,44 @@ figure.project-card{ margin:0; }
 
     <div class="expertise-intro">
       <p class="eyebrow">Mes expertises</p>
-      <h1 style="font-size:1.8rem;">Quatre savoir-faire, un seul objectif</h1>
-      <p class="muted">Que vous ayez besoin de repenser un espace, d'améliorer le confort de travail, d'optimiser votre espace de vente ou de coacher vos équipes, chaque expertise répond à un besoin concret, et toutes peuvent se combiner selon votre projet.</p>
+      <h1 style="font-size:1.8rem;">Des expertises complémentaires au service de votre officine</h1>
+      <p class="muted">De l'analyse de votre zone de chalandise au coaching de vos équipes, je vous propose un accompagnement sur mesure, pensé pour votre réalité économique et vos priorités du moment.</p>
     </div>
 
     <div class="expertise-nav">
+      <a href="#exp-geomarketing" onclick="return scrollToExpertise('exp-geomarketing');"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Étude géomarketing</a>
+      <a href="#exp-merchandising" onclick="return scrollToExpertise('exp-merchandising');"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg> Audit et merchandising</a>
       <a href="#exp-agencement" onclick="return scrollToExpertise('exp-agencement');"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11h18V9"/><line x1="9" y1="20" x2="9" y2="13"/><line x1="15" y1="20" x2="15" y2="13"/></svg> Conseil en agencement</a>
-      <a href="#exp-ergonomie" onclick="return scrollToExpertise('exp-ergonomie');"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><line x1="2" y1="20" x2="22" y2="20"/></svg> Ergonomie du poste de travail</a>
-      <a href="#exp-merchandising" onclick="return scrollToExpertise('exp-merchandising');"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Audit et merchandising officinal</a>
-      <a href="#exp-formation" onclick="return scrollToExpertise('exp-formation');"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/></svg> Coaching des équipes</a>
+      <a href="#exp-formation" onclick="return scrollToExpertise('exp-formation');"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.6c3 .2 5.5 2 5.5 5.4"/></svg> Coaching de vos équipes</a>
+      <a href="#exp-ergonomie" onclick="return scrollToExpertise('exp-ergonomie');"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><line x1="2" y1="20" x2="22" y2="20"/></svg> Ergonomie des postes de travail</a>
+      <a href="#exp-commerces" onclick="return scrollToExpertise('exp-commerces');"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14h4"/><path d="M3 14l1.5-6h2"/><path d="M21 14l-1.5-6h-2"/></svg> Opticiens et métiers de bouche</a>
     </div>
 
-    <div class="exp-section" id="exp-agencement">
+    <div class="exp-section" id="exp-geomarketing">
       <div class="exp-row">
-        <figure class="exp-figure">
-          <img class="ph" src="/assets/images/ambiances/pharmacie/ambiance-bois-marbre-vue-generale-comptoirs-otc-corrigee-02.jpg" alt="Visuel IA : pharmacie, vue générale des comptoirs" loading="lazy">
-          <figcaption class="ai-caption">Visuel NathPro Conseil, créé avec l'IA</figcaption>
-        </figure>
-        <div>
-          <div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11h18V9"/><line x1="9" y1="20" x2="9" y2="13"/><line x1="15" y1="20" x2="15" y2="13"/></svg></div>
-          <p class="eyebrow">Conseil en agencement</p>
-          <h3>Un accompagnement pour votre projet de modernisation</h3>
-          <p class="muted">Je vous aide à définir votre besoin, je peux vous orienter vers des agenceurs ou des architectes et vous aider à clarifier vos critères de choix. Le choix et le contrat restent entre vous et le professionnel. Pour les pharmacies, je regarde aussi les plans avec vous sous l'angle du merchandising et je vous remets mes préconisations.</p>
-          <ul>
-            <li>Cahier des charges et définition de votre besoin</li>
-            <li>Orientation vers des agenceurs et des architectes</li>
-            <li>Clarification de vos critères de choix</li>
-            <li>Pour les pharmacies : regard merchandising sur les plans de l'agenceur ou de l'architecte</li>
-          </ul>
-          <p class="exp-note">Les aspects techniques et réglementaires (plans d'exécution, normes, accessibilité, sécurité) relèvent de l'agenceur ou de l'architecte.</p>
-          <a class="exp-more-link" href="/agencement-mobilier">En savoir plus <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="ph" style="height:200px; padding:0; overflow:hidden;">
+          <svg viewBox="0 0 400 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="200" fill="#F3EEDF"/>
+            <circle cx="200" cy="100" r="80" fill="none" stroke="#E4CB95" stroke-width="1.5" stroke-dasharray="5 5"/>
+            <circle cx="200" cy="100" r="48" fill="none" stroke="#C9A35C" stroke-width="1.5"/>
+            <path d="M200 112s-16-14-16-26a16 16 0 0 1 32 0c0 12-16 26-16 26z" fill="#10172A"/>
+            <circle cx="200" cy="86" r="5.5" fill="#E4CB95"/>
+            <rect x="120" y="60" width="16" height="16" rx="2" fill="#8A6A2F"/>
+            <rect x="270" y="120" width="16" height="16" rx="2" fill="#8A6A2F"/>
+            <rect x="140" y="140" width="12" height="12" rx="2" fill="#C9A35C"/>
+            <rect x="262" y="52" width="12" height="12" rx="2" fill="#C9A35C"/>
+            <path d="M320 40h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#10172A"/>
+          </svg>
         </div>
-      </div>
-    </div>
-
-    <div class="exp-section" id="exp-ergonomie">
-      <div class="exp-row">
-        <img class="ph" src="/assets/images/bureaux-nathpro-deux-personnes.jpg" style="object-position:center 45%" alt="Bureaux assis-debout électriques dans un espace de travail" loading="lazy">
         <div>
-          <div class="exp-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div>
-          <p class="eyebrow">Conseil en ergonomie du poste de travail</p>
-          <h3>Le confort au quotidien</h3>
-          <p class="muted">Chaque métier a ses gestes et ses contraintes : bureau, plan de préparation des piluliers en pharmacie, poste d'atelier de l'opticien, plan de travail en métiers de bouche. Je vous conseille sur le poste de travail adapté à votre activité.</p>
+          <div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <h3>1. Étude géomarketing</h3>
+          <p class="muted exp-intro">Comprendre les spécificités de votre secteur pour ajuster votre positionnement, faire évoluer vos gammes et réimplanter vos produits en adéquation avec votre patientèle.</p>
           <ul>
-            <li>Bureaux et plans de travail assis-debout électriques, pour le bureau, la préparation des piluliers en pharmacie, l'atelier de l'opticien ou le laboratoire</li>
-            <li>Conseils sur le poste de travail</li>
-            <li>Solutions adaptées au bureau comme au télétravail</li>
-            <li>Un poste adapté à votre activité</li>
+            <li>Analyse de votre zone de chalandise et du profil socio-démographique de vos patients.</li>
+            <li>État des lieux de la concurrence et de l'offre médicale alentour.</li>
+            <li>Préconisations sur l'évolution des gammes et le repositionnement des univers selon le potentiel réel de votre officine.</li>
           </ul>
-          <p class="exp-note">Solutions de bureaux et plans de travail assis-debout électriques, adaptées à chaque métier.</p>
-          <div class="carsat-box">Certaines entreprises peuvent bénéficier d'une aide de leur Carsat pour des équipements d'ergonomie. Les conditions varient selon votre entreprise et se vérifient avant tout achat auprès de votre caisse.</div>
-          <a class="exp-more-link" href="/bureaux-ergonomiques">En savoir plus <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </div>
@@ -1512,22 +1551,53 @@ figure.project-card{ margin:0; }
           <figcaption class="ai-caption">Visuel NathPro Conseil, créé avec l'IA</figcaption>
         </figure>
         <div>
-          <div class="exp-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
-          <p class="eyebrow">Audit et merchandising officinal</p>
-          <h3>Des linéaires qui donnent envie</h3>
-          <p class="muted">Pour les pharmacies : une bonne implantation guide naturellement vos clients et met vos produits en valeur, sans changer vos murs.</p>
+          <div class="exp-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg></div>
+          <h3>2. Audit et merchandising</h3>
+          <p class="muted exp-intro">J'observe comment vos patients circulent dans l'officine et je croise ces observations avec vos chiffres de vente pour repérer ce qui bloque.</p>
           <ul>
-            <li>Audit de votre officine : parcours client, linéaires, zones de conseil</li>
-            <li>Organisation des linéaires et de la mise en avant produit</li>
-            <li>Optimisation des zones de conseil et de circulation</li>
-            <li>Mise en scène des nouveautés et promotions</li>
-            <li>Recommandations adaptées à votre clientèle</li>
-            <li>Plan de merchandising et recommandations, réalisés sur devis, avec ou sans projet d'agencement</li>
+            <li>Identification des zones chaudes, des zones froides et des performances par univers.</li>
+            <li>Retravail des linéaires, des têtes de gondole, de la saisonnalité et de la visibilité des gammes.</li>
+            <li>Création de pôles thématiques et réimplantation physique des rayons avec votre équipe.</li>
           </ul>
-          <div class="exp-actions">
-            <button class="cta-big" onclick="openDevis()">Demander un devis</button>
-            <a class="exp-more-link" style="margin-top:0;" href="/audit-merchandising">En savoir plus <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div class="exp-example">
+            <strong>Exemple terrain : le rayon bébé Mustela</strong>
+            <p>Chez Expanscience, j'ai repositionné les lingettes Mustela à la verticale et structuré les quatre gammes de soins de part et d'autre. Résultat : le produit phare accroche immédiatement le regard et les parents repèrent instantanément le soin adapté.</p>
+            <div class="photo-row">
+              <figure><img src="/assets/images/bio-lingettes-avant.jpg" alt="Linéaire en pharmacie avant la mise en place verticale des lingettes" width="1000" height="1339" loading="lazy"><figcaption>Avant</figcaption></figure>
+              <figure><img src="/assets/images/bio-lingettes-apres.jpg" alt="Linéaire en pharmacie après la mise en place verticale des lingettes" width="1000" height="1339" loading="lazy"><figcaption>Après</figcaption></figure>
+              <figure><img src="/assets/images/bio-verticalite.jpg" alt="Linéaire de soins bébé organisé en vertical, effet de masse" width="1000" height="1339" loading="lazy"><figcaption>Verticalité et effet de masse</figcaption></figure>
+            </div>
+            <p class="field-note">Réalisation issue de mon parcours professionnel chez Expanscience.</p>
           </div>
+          <a class="exp-more-link" href="/audit-merchandising">En savoir plus <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-section" id="exp-agencement">
+      <div class="exp-row">
+        <figure class="exp-figure">
+          <img class="ph" src="/assets/images/ambiances/pharmacie/ambiance-bois-marbre-vue-generale-comptoirs-otc-corrigee-02.jpg" alt="Visuel IA : pharmacie, vue générale des comptoirs" loading="lazy">
+          <figcaption class="ai-caption">Visuel NathPro Conseil, créé avec l'IA</figcaption>
+        </figure>
+        <div>
+          <div class="exp-icon"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9v11h18V9"/><line x1="9" y1="20" x2="9" y2="13"/><line x1="15" y1="20" x2="15" y2="13"/></svg></div>
+          <h3>3. Conseil en agencement</h3>
+          <p class="muted exp-intro">Du simple rafraîchissement au transfert d'officine, je vous guide à chaque étape pour éviter les erreurs coûteuses.</p>
+          <ul>
+            <li><strong>Optimisation de l'existant :</strong> repenser l'implantation de vos rayons et dynamiser votre espace de vente tout en conservant votre mobilier actuel.</li>
+            <li><strong>Relooking :</strong> moderniser l'ambiance et l'identité visuelle de votre pharmacie sans engager de gros travaux.</li>
+            <li><strong>Réagencement :</strong> revoir en profondeur la circulation des patients et l'organisation des espaces de travail.</li>
+            <li><strong>Transfert :</strong> préparer et structurer le cahier des charges de votre future officine.</li>
+          </ul>
+          <div class="exp-example">
+            <strong>Exemple terrain : moderniser avec un budget maîtrisé</strong>
+            <p>Lors de mon parcours chez Expanscience, j'ai accompagné un titulaire dans la transformation de son espace de vente à l'aide de simples étagères blanches et d'une nouvelle logique d'implantation. Une solution légère et économique qui a suffi à moderniser l'officine et à mieux mettre en avant les produits.</p>
+            <p class="field-note">Exemple issu de mon parcours professionnel chez Expanscience.</p>
+          </div>
+          <p class="exp-after">Je vous aide à formaliser vos besoins, je rédige votre cahier des charges, je vous accompagne dans le choix de votre agenceur et j'apporte mon regard merchandising sur les plans retenus.</p>
+          <p class="exp-note">Les aspects techniques et réglementaires (plans d'exécution, normes, accessibilité, sécurité) relèvent de l'agenceur ou de l'architecte.</p>
+          <a class="exp-more-link" href="/agencement-mobilier">En savoir plus <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </div>
     </div>
@@ -1554,19 +1624,59 @@ figure.project-card{ margin:0; }
           </svg>
         </div>
         <div>
-          <div class="exp-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/></svg></div>
-          <p class="eyebrow">Coaching : conseil associé et merchandising <span class="exp-tag">Pour les pharmacies</span></p>
-          <h3>Des équipes à l'aise dans le conseil, sur le terrain</h3>
-          <p class="muted">Le meilleur apprentissage se vit au comptoir, au contact de vos clients. Je coache votre équipe sur place, à partir de situations réelles, pour un conseil plus complet et un espace de vente qui aide vos clients à trouver ce dont ils ont besoin.</p>
+          <div class="exp-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5"/><circle cx="17" cy="9" r="2.3"/><path d="M15.5 14.6c3 .2 5.5 2 5.5 5.4"/></svg></div>
+          <h3>4. Coaching de vos équipes</h3>
+          <p class="muted exp-intro">Formatrice certifiée CCE, j'interviens directement dans votre pharmacie pour coacher vos collaborateurs dans leurs conditions réelles de travail.</p>
           <ul>
-            <li>Conseil associé : écouter le patient, comprendre son besoin, l'orienter vers le bon complément</li>
-            <li>Merchandising en pratique : comprendre, organiser et entretenir vos linéaires et vos mises en avant</li>
-            <li>Accompagnement sur place, individuel ou collectif</li>
-            <li>Point de suivi après le coaching</li>
+            <li>Questionnement du patient, écoute active et réflexes de conseil associé.</li>
+            <li>Bonnes pratiques de merchandising, tenue des rayons et mises en avant saisonnières.</li>
+            <li>Mises en situation concrètes au comptoir et suivi des acquis sur le terrain.</li>
           </ul>
-          <div class="exp-actions">
-            <button class="cta-big" onclick="openDevis()">Demander un devis</button>
+          <div class="exp-example">
+            <strong>Exemple terrain : des pôles au service du conseil associé</strong>
+            <p>Chez Expanscience, j'ai mis en place les pôles « Petits bobos » et « Future et jeune maman » en regroupant les produits complémentaires. Les patients se repèrent plus facilement et l'équipe engage plus naturellement le conseil au comptoir.</p>
+            <div class="photo-row two">
+              <figure><img src="/assets/images/bio-pole-change.jpg" alt="Pôle change organisé selon le category management en pharmacie" width="480" height="360" loading="lazy"><figcaption>Le pôle change</figcaption></figure>
+              <figure><img src="/assets/images/bio-pole-future-maman.jpg" alt="Pôle future et jeune maman organisé selon le category management en pharmacie" width="1000" height="750" loading="lazy"><figcaption>Le pôle « Future et jeune maman »</figcaption></figure>
+            </div>
+            <p class="field-note">Réalisations issues de mon parcours professionnel chez Expanscience.</p>
           </div>
+          <a class="exp-more-link" href="/coaching-equipes">En savoir plus <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-section" id="exp-ergonomie">
+      <div class="exp-row">
+        <img class="ph" src="/assets/images/bureaux-nathpro-deux-personnes.jpg" style="object-position:center 45%; width:100%;" alt="Bureaux assis-debout électriques dans un espace de travail" loading="lazy">
+        <div>
+          <div class="exp-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div>
+          <h3>5. Conseil en ergonomie des postes de travail</h3>
+          <p class="muted exp-intro">Je vous conseille dans le choix de mobilier ergonomique adapté à votre espace et aux habitudes de travail de votre équipe.</p>
+          <ul>
+            <li><strong>Préparation des piluliers (PDA) :</strong> plans de travail électriques réglables en hauteur, pensés pour le confort et la précision.</li>
+            <li><strong>Bureaux assis-debout :</strong> solutions modulables pour alterner les postures tout au long de la journée.</li>
+          </ul>
+          <div class="carsat-box">Certaines entreprises peuvent bénéficier d'une aide de leur Carsat pour des équipements d'ergonomie. Les conditions varient selon votre entreprise et se vérifient avant tout achat auprès de votre caisse.</div>
+          <a class="exp-more-link" href="/bureaux-ergonomiques">En savoir plus <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-section" id="exp-commerces">
+      <div class="exp-row">
+        <figure class="exp-figure">
+          <img class="ph" src="/assets/images/ambiances/optique/optic-atelier-visuel-optique.jpg" alt="Visuel IA : magasin d'optique avec postes d'atelier" loading="lazy">
+          <figcaption class="ai-caption">Visuel NathPro Conseil, créé avec l'IA</figcaption>
+        </figure>
+        <div>
+          <div class="exp-icon"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14h4"/><path d="M3 14l1.5-6h2"/><path d="M21 14l-1.5-6h-2"/></svg></div>
+          <h3>6. Opticiens et métiers de bouche</h3>
+          <p class="muted exp-intro">J'accompagne aussi les commerçants indépendants dans la modernisation de leur boutique et l'aménagement de leurs espaces de travail.</p>
+          <ul>
+            <li><strong>Opticiens :</strong> conseil en agencement, mise en valeur des montures, fluidité du parcours client et ergonomie de l'atelier.</li>
+            <li><strong>Métiers de bouche :</strong> optimisation de la surface de vente, mise en avant des produits, circulation fluide et conseil en agencement.</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -1574,8 +1684,8 @@ figure.project-card{ margin:0; }
     <section class="tight">
       <div class="cta-banner">
         <div>
-          <strong>Un projet en tête ?</strong>
-          <span>Parlons-en.</span>
+          <strong>Un projet d'évolution pour votre établissement ?</strong>
+          <span>Échangeons sur vos besoins pour construire un accompagnement sur mesure.</span>
         </div>
         <button class="cta-big" onclick="openDevis()">Demander un devis</button>
       </div>
@@ -1697,7 +1807,7 @@ const PAGE_SEO = {
   },
   expertises: {
     title: "Mes expertises — NathPro Conseil",
-    description: "Conseil en agencement, ergonomie du poste de travail, audit et merchandising officinal, coaching des équipes : les expertises de NathPro Conseil en Auvergne."
+    description: "Étude géomarketing, audit et merchandising, conseil en agencement, coaching des équipes, ergonomie des postes de travail, opticiens et métiers de bouche : les expertises de NathPro Conseil en Auvergne."
   }
 };
 
@@ -1742,6 +1852,11 @@ function scrollToExpertise(id){
   return false;
 }
 
+function goToExpertise(id){
+  goToPage('expertises');
+  setTimeout(() => { initScrollReveal(); scrollToExpertise(id); }, 60);
+  return false;
+}
 function goToRealisations(){
   goToPage('accueil');
   safeHistory(() => history.replaceState({ page: 'accueil' }, '', '/#ambiances'));
@@ -1765,6 +1880,9 @@ window.addEventListener('popstate', () => {
 (function initRoute(){
   const id = PATH_PAGES[location.pathname] || 'accueil';
   if(id !== 'accueil') activatePage(id);
+  if(id === 'expertises' && location.hash.indexOf('#exp-') === 0){
+    setTimeout(() => scrollToExpertise(location.hash.slice(1)), 80);
+  }
   if(location.hash === '#ambiances' || location.hash === '#realisations'){
     setTimeout(() => {
       const el = document.getElementById('ambiances');
