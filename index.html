@@ -204,6 +204,11 @@ p{ margin:0 0 1rem; color:var(--color-text); }
 }
 .contact-strip .ph-circle{ width:56px; height:56px; flex-shrink:0; font-size:0.6rem; }
 .contact-strip strong{ display:block; font-family:var(--font-heading); font-size:1.05rem; }
+.contact-cta{ text-align:center; margin-top:1.2rem; }
+@media (max-width:640px){
+  .contact-strip{ border-radius:16px; padding:1.1rem 1.2rem; align-items:flex-start; }
+  .contact-details{ flex-direction:column; gap:0.4rem; }
+}
 
 /* ===================== QUI SUIS-JE ===================== */
 .about-hero{
@@ -1360,8 +1365,10 @@ figure.project-card{ margin:0; }
             <span>📞 <a href="tel:0661243272">06 61 24 32 72</a></span>
             <span>✉️ <a href="mailto:Nathalie.f@nathproconseil.fr">Nathalie.f@nathproconseil.fr</a></span>
           </div>
-          <button class="cta-big" style="margin-top:0.9rem;" onclick="openDevis()">Demander un devis</button>
         </div>
+      </div>
+      <div class="contact-cta">
+        <button class="cta-big" onclick="openDevis()">Demander un devis</button>
       </div>
     </section>
 
