@@ -575,7 +575,7 @@ figure.project-card{ margin:0; }
 .home-block ul{ margin:0.9rem 0 0; padding-left:1.1rem; }
 .home-block li{ font-size:0.95rem; margin-bottom:0.5rem; }
 .objective{ text-align:center; max-width:760px; margin:0 auto; }
-.objective p{ font-family:var(--font-heading); font-style:italic; font-size:1.25rem; color:var(--color-accent-text); line-height:1.5; margin:0; }
+.objective p:not(.eyebrow){ margin:0; }
 .photo-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1.2rem 0 0.4rem; }
 .photo-row.two{ grid-template-columns:1fr 1fr; }
 .photo-row figure{ margin:0; }
@@ -669,6 +669,13 @@ figure.project-card{ margin:0; }
         <p class="eyebrow" style="line-height:1.7;">Audit, merchandising et conseil en agencement pour les officines d'Auvergne et des départements voisins</p>
         <h1 class="hero-title">Un regard terrain pour faire évoluer votre officine.</h1>
         <p class="lead">Je vous aide à décider quoi changer dans votre espace de vente et par où commencer.</p>
+      </div>
+    </section>
+
+    <section class="tight">
+      <div class="objective">
+        <p class="eyebrow" style="justify-content:center;">Mon objectif</p>
+        <p>Rendre votre officine plus lisible pour vos patients, plus fluide pour vos équipes et plus performante au quotidien.</p>
       </div>
     </section>
 
@@ -785,20 +792,13 @@ figure.project-card{ margin:0; }
         <div class="photo-row">
           <figure><img src="/assets/images/bio-lingettes-avant.jpg" alt="Linéaire en pharmacie avant la mise en place verticale des lingettes" width="1000" height="1339" loading="lazy"><figcaption>Avant : les lingettes en bas de l'étagère</figcaption></figure>
           <figure><img src="/assets/images/bio-lingettes-apres.jpg" alt="Linéaire en pharmacie après la mise en place verticale des lingettes" width="1000" height="1339" loading="lazy"><figcaption>Après : les lingettes en vertical, au centre des gammes</figcaption></figure>
-          <figure><img src="/assets/images/bio-pole-future-maman.jpg" alt="Pôle future et jeune maman organisé selon le category management en pharmacie" width="1000" height="750" loading="lazy"><figcaption>Le pôle « Future et jeune maman »</figcaption></figure>
+          <figure><img src="/assets/images/bio-pole-future-maman.jpg" alt="Gondole Futures mamans en pharmacie : soins anti-vergetures, allaitement et tests de grossesse" width="1000" height="1333" loading="lazy"><figcaption>Le pôle « Future et jeune maman »</figcaption></figure>
         </div>
         <p class="field-note">Exemples issus de mon parcours professionnel chez Expanscience.</p>
         <div class="exp-actions">
           <a class="exp-more-link" style="margin-top:0;" href="/qui-suis-je" onclick="goToPage('apropos'); return false;">Découvrir mon parcours <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="exp-more-link" style="margin-top:0;" href="/mes-expertises" onclick="goToPage('expertises'); return false;">Voir mes expertises <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-      </div>
-    </section>
-
-    <section class="tight">
-      <div class="objective">
-        <p class="eyebrow" style="justify-content:center;">Mon objectif</p>
-        <p>Rendre votre officine plus lisible pour vos patients, plus fluide pour vos équipes et plus performante au quotidien.</p>
       </div>
     </section>
 
@@ -816,11 +816,11 @@ figure.project-card{ margin:0; }
         </div>
         <div class="simple-step">
           <h3>Je préconise</h3>
-          <p>Je vous remets des recommandations claires, chiffrées et adaptées à votre budget.</p>
+          <p>Je vous propose des recommandations concrètes, adaptées à vos priorités et à votre budget, chiffrées lorsque cela est pertinent.</p>
         </div>
         <div class="simple-step">
           <h3>Je vous accompagne</h3>
-          <p>De la validation des plans jusqu'à la mise en place en rayon, je reste à vos côtés selon la formule choisie.</p>
+          <p>De l'analyse de vos besoins à la mise en place en rayon, je reste à vos côtés selon la formule choisie.</p>
         </div>
       </div>
     </section>
@@ -1550,7 +1550,7 @@ figure.project-card{ margin:0; }
           <h3>1. Étude géomarketing</h3>
           <p class="muted exp-intro">Comprendre les spécificités de votre secteur pour ajuster votre positionnement, faire évoluer vos gammes et réimplanter vos produits en adéquation avec votre patientèle.</p>
           <ul>
-            <li>Analyse de votre zone de chalandise et du profil socio-démographique de vos patients.</li>
+            <li>Analyse de votre zone de chalandise et du profil sociodémographique de sa population.</li>
             <li>État des lieux de la concurrence et de l'offre médicale alentour.</li>
             <li>Préconisations sur l'évolution des gammes et le repositionnement des univers selon le potentiel réel de votre officine.</li>
           </ul>
@@ -1570,7 +1570,7 @@ figure.project-card{ margin:0; }
           <p class="muted exp-intro">J'observe comment vos patients circulent dans l'officine et je croise ces observations avec vos chiffres de vente pour repérer ce qui bloque.</p>
           <ul>
             <li>Identification des zones chaudes, des zones froides et des performances par univers.</li>
-            <li>Retravail des linéaires, des têtes de gondole, de la saisonnalité et de la visibilité des gammes.</li>
+            <li>Optimisation des linéaires, des têtes de gondole, de la saisonnalité et de la visibilité des gammes.</li>
             <li>Création de pôles thématiques et réimplantation physique des rayons avec votre équipe.</li>
           </ul>
           <div class="exp-example">
@@ -1650,8 +1650,10 @@ figure.project-card{ margin:0; }
             <strong>Exemple terrain : des pôles au service du conseil associé</strong>
             <p>Chez Expanscience, j'ai mis en place les pôles « Petits bobos » et « Future et jeune maman » en regroupant les produits complémentaires. Les patients se repèrent plus facilement et l'équipe engage plus naturellement le conseil au comptoir.</p>
             <div class="photo-row two">
-              <figure><img src="/assets/images/bio-pole-change.jpg" alt="Pôle change organisé selon le category management en pharmacie" width="480" height="360" loading="lazy"><figcaption>Le pôle change</figcaption></figure>
-              <figure><img src="/assets/images/bio-pole-future-maman.jpg" alt="Pôle future et jeune maman organisé selon le category management en pharmacie" width="1000" height="750" loading="lazy"><figcaption>Le pôle « Future et jeune maman »</figcaption></figure>
+              <figure><img src="/assets/images/bio-pole-change-2.jpg" alt="Coin des bébés en pharmacie : laits infantiles, soins du change et hygiène nasale regroupés" width="1000" height="1333" loading="lazy"><figcaption>Le pôle change, en linéaire mural</figcaption></figure>
+              <figure><img src="/assets/images/bio-pole-change.jpg" alt="Gondole hygiène bébé en pharmacie : liniments, lingettes, crèmes pour le change et poussées dentaires" width="1000" height="750" loading="lazy"><figcaption>Le pôle change, en gondole</figcaption></figure>
+              <figure><img src="/assets/images/bio-pole-future-maman.jpg" alt="Gondole Futures mamans en pharmacie : soins anti-vergetures, allaitement et tests de grossesse" width="1000" height="1333" loading="lazy"><figcaption>Le pôle « Future et jeune maman », en gondole</figcaption></figure>
+              <figure><img src="/assets/images/bio-pole-future-maman-2.jpg" alt="Linéaire future maman en pharmacie : anti-vergetures, compléments, allaitement et tests de grossesse" width="1000" height="1333" loading="lazy"><figcaption>Le pôle « Future et jeune maman », en linéaire mural</figcaption></figure>
             </div>
             <p class="field-note">Réalisations issues de mon parcours professionnel chez Expanscience.</p>
           </div>
