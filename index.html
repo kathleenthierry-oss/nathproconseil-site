@@ -576,6 +576,18 @@ figure.project-card{ margin:0; }
 .home-block li{ font-size:0.95rem; margin-bottom:0.5rem; }
 .objective{ text-align:center; max-width:760px; margin:0 auto; }
 .objective p:not(.eyebrow){ margin:0; }
+.intro-duo{ display:grid; grid-template-columns:1fr 1.5fr; background:var(--color-bg-card); border:1px solid var(--color-border); border-radius:12px; overflow:hidden; }
+.intro-duo > div{ padding:1.8rem 2rem; }
+.intro-duo .eyebrow{ margin-bottom:0.7rem; }
+.intro-duo p:not(.eyebrow){ margin:0; }
+.intro-objective{ border-right:3px solid var(--color-gold); display:flex; flex-direction:column; justify-content:center; }
+.intro-objective p:not(.eyebrow){ font-size:1.05rem; font-weight:600; line-height:1.6; }
+.intro-regard p:not(.eyebrow){ font-size:0.95rem; line-height:1.7; }
+@media (max-width:800px){
+  .intro-duo{ grid-template-columns:1fr; }
+  .intro-objective{ border-right:none; border-bottom:3px solid var(--color-gold); }
+  .intro-duo > div{ padding:1.4rem; }
+}
 .photo-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1.2rem 0 0.4rem; }
 .photo-row.two{ grid-template-columns:1fr 1fr; }
 .photo-row figure{ margin:0; }
@@ -683,16 +695,15 @@ figure.project-card{ margin:0; }
     </section>
 
     <section class="tight">
-      <div class="objective">
-        <p class="eyebrow" style="justify-content:center;">Mon objectif</p>
-        <p>Rendre votre officine plus lisible pour vos patients, plus fluide pour vos équipes et plus performante au quotidien.</p>
-      </div>
-    </section>
-
-    <section class="tight">
-      <div class="terrain-card">
-        <strong>Mon regard sur votre officine</strong>
-        <p>30 ans d'expérience dans le secteur pharmaceutique, dont 18 ans chez Expanscience aux côtés des équipes officinales en développement commercial, formation et merchandising. Formée au design d'espace et certifiée formatrice en entreprise (CCE), j'interviens concrètement sur le terrain pour repenser et dynamiser votre pharmacie.</p>
+      <div class="intro-duo">
+        <div class="intro-objective">
+          <p class="eyebrow">Mon objectif</p>
+          <p>Rendre votre officine plus lisible pour vos patients, plus fluide pour vos équipes et plus performante au quotidien.</p>
+        </div>
+        <div class="intro-regard">
+          <p class="eyebrow">Mon regard sur votre officine</p>
+          <p>30 ans d'expérience dans le secteur pharmaceutique, dont 18 ans chez Expanscience aux côtés des équipes officinales en développement commercial, formation et merchandising. Formée au design d'espace et certifiée formatrice en entreprise (CCE), j'interviens concrètement sur le terrain pour repenser et dynamiser votre pharmacie.</p>
+        </div>
       </div>
     </section>
 
